@@ -255,8 +255,8 @@ public partial class MainWindow : Window
             var vol = double.Parse(values[volIdx]);
             var amount = double.Parse(values[amountIdx]) * ratio;
 
-            var endTime = dt.AddMinutes(30);
-            var timestamp = new DateTimeOffset(dt).ToUnixTimeSeconds();
+            var beginTime = dt.AddMinutes(-30);
+            var timestamp = new DateTimeOffset(beginTime).ToUnixTimeSeconds();
 
             records.Add($@"  {{
     ""S"": ""{code.ToUpper()}"",
@@ -267,10 +267,10 @@ public partial class MainWindow : Window
     ""C"": {close:F2},
     ""V"": {(long)vol},
     ""A"": {amount:F2},
-    ""B"": ""{dt:yyyy-MM-dd HH:mm:ss}"",
-    ""E"": ""{endTime:yyyy-MM-dd HH:mm:ss}"",
-    ""BeginTime"": ""{dt:yyyy-MM-ddTHH:mm:ss}"",
-    ""EndTime"": ""{endTime:yyyy-MM-ddTHH:mm:ss}""
+    ""B"": ""{beginTime:yyyy-MM-dd HH:mm:ss}"",
+    ""E"": ""{dt:yyyy-MM-dd HH:mm:ss}"",
+    ""BeginTime"": ""{beginTime:yyyy-MM-ddTHH:mm:ss}"",
+    ""EndTime"": ""{dt:yyyy-MM-ddTHH:mm:ss}""
   }}");
         }
 
